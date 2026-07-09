@@ -1,0 +1,22 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model UserState {
+  id          String    @id @default(uuid())
+  username    String    @default("Jenny")
+  isClaimed   Boolean   @default(false) // 是否已经抽取过
+  claimedGift String? // 存储抽中的礼物代码
+  claimedAt   DateTime? // 抽取时间
+  podNumber   Int? // 抽奖时点击的盲盒编号（1-5）
+}
