@@ -1,26 +1,66 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ink: #071114;
+  --ink-deep: #030708;
+  --panel: #0b171a;
+  --paper: #eafbF6;
+  --muted: #8ea8a5;
+  --signal: #38bdf8;
+  --signal-soft: #7dd3fc;
+  --success: #34d399;
+  --warm: #f5a65b;
+  --danger: #fb7185;
+  --line: rgba(142, 168, 165, 0.22);
+  --font-ui: var(--font-display), "PingFang SC", "Microsoft YaHei", sans-serif;
+  color-scheme: dark;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
+  letter-spacing: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+  background: var(--ink-deep);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--paper);
+  font-family: var(--font-ui);
+  font-weight: 350;
+  line-height: 1.55;
+  overflow: hidden;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+::selection {
+  color: var(--ink-deep);
+  background: var(--success);
+}
+
+:focus-visible {
+  outline: 2px solid var(--signal-soft);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }

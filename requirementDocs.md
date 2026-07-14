@@ -174,7 +174,7 @@ SYSTEMSTATUS: COMPLETED. RE-SPECIFICATION DISABLED.
 ```prisma
 model UserState {
   id          String    @id @default(uuid())
-  username    String    @default("Jenny")
+  username    String    @unique @default("Jenny")
   isClaimed   Boolean   @default(false)
   claimedGift String?
   claimedAt   DateTime?
@@ -219,10 +219,12 @@ model UserState {
 - 在 PC、iPad、iPhone 多端测试。
 - 验证首次抽奖、重复访问、重复点击、防重入、移动端布局等关键场景。
 
-## 8. 待确认事项
+## 8. 已确认实施决策
 
-- Access Token 存放方式：前端常量或环境变量。
-- 数据库选择：MongoDB、PostgreSQL，或其他 Vercel 友好的存储方案。
-- 是否需要后台重置抽奖状态。
-- 是否需要为每个奖品准备独立图片或视觉资产。
-- 是否需要音效、震动反馈或更强的沉浸式动效。
+- Access Token 只保存在服务端环境变量 `JENNY_ACCESS_TOKEN` 中，不进入客户端代码；成功激活后写入由 `JENNY_SESSION_SECRET` 签名的 HTTP-only Cookie。
+- 数据库使用 PostgreSQL，开发环境连接本地 Prisma Dev，线上环境连接 Supabase PostgreSQL。
+- 不提供网页重置入口；测试时通过 Prisma Studio 手动清理 `UserState` 数据。
+- 五个奖品均使用独立图片，原始 PNG 保留，页面使用优化后的 WebP 与 `next/image`。
+- 使用 Web Audio API 提供轻量系统提示音，支持静音；移动端在支持时提供轻量震动反馈。
+- 视觉采用“流体数据式”方向；GSAP 负责场景编排与揭晓，Framer Motion 负责 POD、弹窗和局部交互。
+- 最终结果使用沉浸式全屏图片揭晓；再次访问时，已授权用户直接进入已锁定的结果页。

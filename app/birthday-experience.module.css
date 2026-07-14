@@ -1,0 +1,1231 @@
+.experience {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: var(--ink);
+  color: var(--paper);
+}
+
+.experience::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  background-image:
+    linear-gradient(rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom, transparent 2%, black 28%, black 82%, transparent 100%);
+}
+
+.experience::after {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  content: "";
+  opacity: 0.11;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
+}
+
+.sceneHost {
+  position: relative;
+  z-index: 2;
+  height: 100svh;
+  min-height: 0;
+  overflow: auto;
+}
+
+.scene {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-height: 520px;
+  padding: max(88px, calc(env(safe-area-inset-top) + 72px)) max(28px, 5vw)
+    max(66px, calc(env(safe-area-inset-bottom) + 54px));
+}
+
+.systemHeader,
+.systemFooter {
+  position: fixed;
+  right: max(20px, 3vw);
+  left: max(20px, 3vw);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  line-height: 1;
+  color: var(--muted);
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.systemHeader {
+  top: max(18px, env(safe-area-inset-top));
+  height: 38px;
+  border-bottom: 1px solid var(--line);
+}
+
+.systemFooter {
+  bottom: max(14px, env(safe-area-inset-bottom));
+  height: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.systemBrand,
+.systemTools,
+.connection {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brandMark {
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--signal);
+  transform: rotate(45deg);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
+}
+
+.dim {
+  color: rgba(142, 168, 165, 0.58);
+}
+
+.connection i,
+.liveDot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: var(--success);
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(52, 211, 153, 0.72);
+}
+
+.iconButton {
+  display: inline-grid;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  place-items: center;
+  color: var(--muted);
+  cursor: pointer;
+  background: rgba(7, 17, 20, 0.58);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.iconButton:hover {
+  color: var(--paper);
+  border-color: rgba(56, 189, 248, 0.6);
+}
+
+.dataField {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.dataCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.eyebrow,
+.inputLabel,
+.terminal,
+.gatePreviewCounter,
+.gatePreviewCategory,
+.versionLine,
+.gateStatus,
+.matrixCounter,
+.pod,
+.matrixStatus,
+.rewardEyebrow,
+.rewardMeta,
+.decryptTerminal {
+  font-family: var(--font-mono), monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--signal-soft);
+}
+
+.errorText {
+  color: var(--danger);
+}
+
+.gateScene {
+  position: relative;
+  min-height: 720px;
+  padding: 0;
+}
+
+.gatePreview {
+  position: relative;
+  width: 100%;
+  min-height: 100%;
+  overflow: hidden;
+}
+
+.gatePreviewMedia,
+.gatePreviewImage,
+.gatePreviewVeil {
+  position: absolute;
+  inset: 0;
+}
+
+.gatePreviewMedia {
+  z-index: 0;
+  overflow: hidden;
+  background: var(--ink);
+}
+
+.gatePreviewImage img {
+  object-fit: cover;
+  object-position: center;
+}
+
+.gatePreviewVeil {
+  z-index: 2;
+  background: rgba(3, 8, 10, 0.5);
+}
+
+.gatePreviewDetails {
+  position: absolute;
+  top: max(88px, 12vh);
+  left: max(28px, 7vw);
+  z-index: 3;
+  width: min(520px, calc(100% - 56px));
+  padding-left: 14px;
+  border-left: 2px solid var(--warm);
+}
+
+.gatePreviewProgress {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 15px;
+}
+
+.gatePreviewProgress i {
+  display: block;
+  width: 36px;
+  height: 2px;
+  background: rgba(234, 251, 246, 0.3);
+}
+
+.gatePreviewProgress i[data-active="true"] {
+  background: var(--success);
+}
+
+.gatePreviewCounter,
+.gatePreviewCategory,
+.gatePreviewClue,
+.gateIntro {
+  margin: 0;
+}
+
+.gatePreviewCounter {
+  color: rgba(234, 251, 246, 0.64);
+  font-size: 10px;
+}
+
+.gatePreviewCategory {
+  margin-top: 7px;
+  color: var(--warm);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.gatePreviewClue {
+  margin-top: 6px;
+  color: var(--paper);
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.gatePreviewFormSlot {
+  position: absolute;
+  bottom: max(64px, 7vh);
+  left: max(28px, 7vw);
+  z-index: 4;
+  width: min(540px, calc(100% - 56px));
+}
+
+.gatePanel {
+  width: 100%;
+  padding: 22px;
+  background: rgba(5, 12, 15, 0.92);
+  border: 1px solid rgba(234, 251, 246, 0.42);
+  border-radius: 4px;
+}
+
+.gateTitle {
+  max-width: 500px;
+  margin: 10px 0 0;
+  font-size: 38px;
+  font-weight: 350;
+  line-height: 1.14;
+}
+
+.gateIntro {
+  max-width: 470px;
+  margin-top: 12px;
+  color: rgba(234, 251, 246, 0.7);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.gateForm {
+  width: min(520px, 100%);
+  margin-top: 24px;
+}
+
+.inputLabel {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.tokenControl {
+  display: grid;
+  grid-template-columns: 24px 1fr 40px;
+  align-items: center;
+  min-height: 58px;
+  padding: 0 8px 0 16px;
+  color: var(--signal-soft);
+  background: rgba(3, 7, 8, 0.46);
+  border: 1px solid rgba(125, 211, 252, 0.34);
+  border-radius: 4px;
+  box-shadow: inset 3px 0 0 var(--signal);
+}
+
+.tokenControl:focus-within {
+  border-color: var(--signal-soft);
+  box-shadow: inset 3px 0 0 var(--success), 0 0 28px rgba(56, 189, 248, 0.1);
+}
+
+.tokenControl input {
+  min-width: 0;
+  height: 54px;
+  padding: 0 14px;
+  color: var(--paper);
+  caret-color: var(--success);
+  background: transparent;
+  border: 0;
+  outline: 0;
+  font-family: var(--font-mono), monospace;
+  font-size: 16px;
+}
+
+.tokenControl input::placeholder {
+  color: rgba(142, 168, 165, 0.5);
+}
+
+.activateButton,
+.confirmButton,
+.secondaryButton {
+  min-height: 44px;
+  cursor: pointer;
+  border-radius: 3px;
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.activateButton {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  padding: 0 18px;
+  color: var(--ink-deep);
+  background: var(--signal-soft);
+  border: 1px solid var(--signal-soft);
+}
+
+.activateButton:hover:not(:disabled) {
+  background: var(--success);
+  border-color: var(--success);
+}
+
+.activateButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.44;
+}
+
+.gateStatus {
+  min-height: 22px;
+  margin-top: 14px;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.gatePreviewThumbnails {
+  position: absolute;
+  right: max(28px, 5vw);
+  bottom: max(64px, 7vh);
+  z-index: 4;
+  display: grid;
+  grid-template-columns: repeat(5, 58px);
+  gap: 6px;
+}
+
+.gatePreviewThumbnail {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  overflow: hidden;
+  color: var(--paper);
+  cursor: pointer;
+  background: var(--ink);
+  border: 1px solid rgba(234, 251, 246, 0.36);
+  border-radius: 2px;
+}
+
+.gatePreviewThumbnail:hover,
+.gatePreviewThumbnail:focus-visible,
+.gatePreviewThumbnail[aria-pressed="true"] {
+  border-color: var(--success);
+  outline: 0;
+  box-shadow: 0 0 0 1px var(--success);
+}
+
+.gatePreviewThumbnail img {
+  object-fit: cover;
+}
+
+.gatePreviewThumbnail span {
+  position: absolute;
+  right: 3px;
+  bottom: 2px;
+  z-index: 2;
+  padding: 1px 3px;
+  background: rgba(3, 8, 10, 0.78);
+  font-family: var(--font-mono), monospace;
+  font-size: 8px;
+}
+
+.initScene {
+  position: relative;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.initCode {
+  width: min(660px, 56vw);
+}
+
+.initCode h2,
+.decryptTitle {
+  margin: 12px 0 28px;
+  font-size: 38px;
+  font-weight: 300;
+  line-height: 1.12;
+}
+
+.terminal {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.terminalLine {
+  margin: 0;
+}
+
+.terminalLine span {
+  color: var(--success);
+}
+
+.initOrbit {
+  position: absolute;
+  top: 50%;
+  right: 10vw;
+  width: 260px;
+  height: 260px;
+  transform: translateY(-50%);
+}
+
+.orbitRing {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  border-radius: 50%;
+}
+
+.orbitRing:nth-child(2) {
+  inset: 38px;
+  border-color: rgba(52, 211, 153, 0.36);
+}
+
+.orbitCore {
+  position: absolute;
+  inset: 82px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  font-family: var(--font-mono), monospace;
+  font-size: 28px;
+  color: var(--paper);
+  transform: rotate(45deg);
+}
+
+.orbitCore::first-line {
+  transform: rotate(-45deg);
+}
+
+.initProgress {
+  width: min(820px, 64vw);
+  margin-top: 64px;
+}
+
+.progressMeta {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.initPercentage {
+  color: var(--success);
+}
+
+.progressTrack,
+.decryptTrack {
+  height: 2px;
+  background: rgba(142, 168, 165, 0.18);
+}
+
+.progressTrace,
+.decryptProgress {
+  width: 100%;
+  height: 100%;
+  background: var(--signal-soft);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.6);
+}
+
+.matrixScene {
+  flex-direction: column;
+  justify-content: center;
+}
+
+.matrixHeader {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+}
+
+.matrixHeader h1 {
+  margin: 8px 0 0;
+  font-size: 42px;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.matrixCounter {
+  display: flex;
+  align-items: end;
+  gap: 16px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.matrixCounter strong {
+  font-size: 32px;
+  font-weight: 300;
+  line-height: 0.9;
+  color: var(--paper);
+}
+
+.matrixRule,
+.rewardRule {
+  width: 100%;
+  height: 1px;
+  margin: 22px 0 30px;
+  background: rgba(125, 211, 252, 0.28);
+}
+
+.podGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pod {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  aspect-ratio: 0.72;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px;
+  overflow: hidden;
+  text-align: left;
+  color: var(--paper);
+  cursor: pointer;
+  background: rgba(8, 24, 27, 0.6);
+  border: 1px solid rgba(142, 168, 165, 0.22);
+  border-radius: 5px;
+  backdrop-filter: blur(10px);
+}
+
+.pod::before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  border: 1px solid transparent;
+  border-image: linear-gradient(135deg, transparent 20%, var(--signal), transparent 70%) 1;
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.pod:hover::before,
+.pod:focus-visible::before {
+  opacity: 0.92;
+}
+
+.pod:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.podSignal {
+  position: absolute;
+  right: 0;
+  bottom: 24%;
+  left: 0;
+  height: 1px;
+  background: rgba(56, 189, 248, 0.24);
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.2);
+  animation: signal-breathe 3.8s ease-in-out infinite;
+}
+
+.podTopline,
+.podFooter {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.podTopline {
+  font-size: 12px;
+  color: var(--signal-soft);
+}
+
+.podFooter {
+  gap: 8px;
+  font-size: 9px;
+  color: var(--muted);
+}
+
+.podCore {
+  position: relative;
+  display: grid;
+  width: 82px;
+  height: 82px;
+  margin: auto;
+  place-items: center;
+  color: var(--success);
+}
+
+.podCoreRing {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(52, 211, 153, 0.34);
+  transform: rotate(45deg);
+  animation: core-drift 8s linear infinite;
+}
+
+.matrixStatus {
+  display: flex;
+  min-height: 20px;
+  justify-content: space-between;
+  margin-top: 20px;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.dialog {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 0;
+  color: var(--paper);
+  background: rgba(3, 7, 8, 0.62);
+  border: 0;
+}
+
+.dialog::backdrop {
+  background: rgba(3, 7, 8, 0.68);
+  backdrop-filter: blur(8px);
+}
+
+.dialogSurface {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(520px, calc(100% - 36px));
+  padding: 34px;
+  background: rgba(11, 23, 26, 0.96);
+  border: 1px solid rgba(125, 211, 252, 0.34);
+  border-radius: 6px;
+  translate: -50% -50%;
+  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.46);
+}
+
+.dialogClose {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+}
+
+.dialogIcon {
+  margin-bottom: 26px;
+  color: var(--success);
+}
+
+.dialogSurface h2 {
+  margin: 10px 0 14px;
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.dialogCopy {
+  max-width: 440px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.dialogActions {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 10px;
+  margin-top: 34px;
+}
+
+.secondaryButton {
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--line);
+}
+
+.confirmButton {
+  color: var(--ink-deep);
+  background: var(--success);
+  border: 1px solid var(--success);
+}
+
+.secondaryButton:hover,
+.confirmButton:hover {
+  border-color: var(--signal-soft);
+}
+
+.decryptScene {
+  align-items: center;
+  justify-content: space-between;
+}
+
+.decryptCopy {
+  width: min(660px, 54vw);
+}
+
+.decryptTerminal {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 42px;
+}
+
+.decryptLine {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 12px;
+  margin: 0;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.decryptLine span:first-child {
+  color: var(--success);
+}
+
+.decryptTrack {
+  margin-top: 30px;
+}
+
+.decryptPod {
+  position: relative;
+  display: flex;
+  width: 300px;
+  height: 300px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono), monospace;
+  color: var(--muted);
+}
+
+.decryptPod > span {
+  font-size: 10px;
+}
+
+.decryptPod > strong {
+  margin-top: 6px;
+  font-size: 26px;
+  font-weight: 400;
+  color: var(--paper);
+}
+
+.decryptRings,
+.decryptRings i {
+  position: absolute;
+  inset: 0;
+}
+
+.decryptRings i {
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  border-radius: 50%;
+  animation: decrypt-ring 3s ease-in-out infinite;
+}
+
+.decryptRings i:nth-child(2) {
+  inset: 32px;
+  animation-delay: 0.4s;
+  border-color: rgba(52, 211, 153, 0.32);
+}
+
+.decryptRings i:nth-child(3) {
+  inset: 68px;
+  animation-delay: 0.8s;
+}
+
+.rewardScene {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 520px;
+  overflow: hidden;
+  background: #000;
+}
+
+.rewardImage {
+  position: absolute;
+  inset: 0;
+  will-change: transform, opacity;
+}
+
+.rewardResolve {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: #000;
+}
+
+.rewardBand {
+  position: absolute;
+  right: 0;
+  bottom: 38px;
+  left: 0;
+  z-index: 3;
+  padding: 18px max(28px, 5vw) max(20px, env(safe-area-inset-bottom));
+  background: rgba(3, 7, 8, 0.78);
+  border-top: 1px solid rgba(234, 251, 246, 0.16);
+  backdrop-filter: blur(10px);
+}
+
+.rewardRule {
+  width: 74px;
+  margin: 0 0 14px;
+  background: var(--success);
+}
+
+.rewardEyebrow {
+  margin: 0;
+  color: var(--success);
+  font-size: 10px;
+}
+
+.rewardTitle {
+  max-width: 1020px;
+  margin: 9px 0 8px;
+  overflow-wrap: anywhere;
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.rewardDescription {
+  max-width: 780px;
+  margin: 0;
+  color: rgba(234, 251, 246, 0.86);
+  font-size: 15px;
+  line-height: 1.72;
+}
+
+.rewardMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  margin-top: 16px;
+  color: rgba(234, 251, 246, 0.72);
+  font-size: 9px;
+}
+
+.rewardMetaItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+@keyframes signal-breathe {
+  0%, 100% { opacity: 0.28; transform: scaleX(0.66); }
+  50% { opacity: 0.92; transform: scaleX(1); }
+}
+
+@keyframes core-drift {
+  to { transform: rotate(405deg); }
+}
+
+@keyframes decrypt-ring {
+  0%, 100% { opacity: 0.2; transform: scale(0.94); }
+  50% { opacity: 0.9; transform: scale(1.03); }
+}
+
+@media (max-width: 1100px) {
+  .podGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 820px;
+    margin: 0 auto;
+  }
+
+  .pod {
+    aspect-ratio: 1.28;
+  }
+
+  .pod:nth-child(4) {
+    grid-column: 1 / 2;
+  }
+
+  .pod:nth-child(5) {
+    grid-column: 2 / 3;
+  }
+
+  .initOrbit,
+  .decryptPod {
+    right: 5vw;
+    width: 220px;
+    height: 220px;
+  }
+
+  .orbitCore {
+    inset: 66px;
+  }
+}
+
+@media (max-width: 950px) {
+  .gatePreviewFormSlot {
+    right: 16px;
+    bottom: 132px;
+    left: 16px;
+    width: min(540px, calc(100% - 32px));
+  }
+
+  .gatePreviewThumbnails {
+    right: 16px;
+    bottom: 50px;
+    left: 16px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .gatePreviewThumbnail {
+    width: 100%;
+    height: 62px;
+  }
+}
+
+@media (max-width: 760px) {
+  .systemHeader,
+  .systemFooter {
+    right: 16px;
+    left: 16px;
+    font-size: 9px;
+  }
+
+  .connection,
+  .systemFooter span:last-child {
+    display: none;
+  }
+
+  .scene {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .gatePreviewDetails {
+    top: 82px;
+    right: 16px;
+    left: 16px;
+    width: auto;
+  }
+
+  .gatePreviewProgress {
+    margin-bottom: 10px;
+  }
+
+  .gatePreviewProgress i {
+    width: 26px;
+  }
+
+  .gatePreviewClue {
+    font-size: 14px;
+  }
+
+  .gatePreviewFormSlot {
+    right: 14px;
+    bottom: 126px;
+    left: 14px;
+    width: auto;
+  }
+
+  .gatePanel {
+    padding: 18px;
+  }
+
+  .gateTitle {
+    font-size: 28px;
+    line-height: 1.18;
+  }
+
+  .gateIntro {
+    margin-top: 9px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .gateForm {
+    margin-top: 20px;
+  }
+
+  .tokenControl {
+    min-height: 54px;
+  }
+
+  .tokenControl input {
+    height: 50px;
+  }
+
+  .gatePreviewThumbnails {
+    right: 14px;
+    bottom: 48px;
+    left: 14px;
+  }
+
+  .gatePreviewThumbnail {
+    height: 58px;
+  }
+
+  .initScene {
+    justify-content: flex-start;
+    padding-top: 112px;
+  }
+
+  .initCode,
+  .decryptCopy {
+    width: 100%;
+  }
+
+  .initCode h2,
+  .decryptTitle {
+    font-size: 28px;
+  }
+
+  .initOrbit {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: 150px;
+    height: 150px;
+    margin: 28px auto 0;
+    transform: none;
+  }
+
+  .orbitCore {
+    inset: 48px;
+    font-size: 18px;
+  }
+
+  .initProgress {
+    width: 100%;
+    margin-top: 30px;
+  }
+
+  .matrixScene {
+    justify-content: flex-start;
+    padding-top: 104px;
+    overflow-y: auto;
+  }
+
+  .matrixHeader h1 {
+    font-size: 32px;
+  }
+
+  .matrixCounter span {
+    display: none;
+  }
+
+  .matrixRule {
+    margin: 18px 0;
+  }
+
+  .podGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 9px;
+  }
+
+  .pod {
+    min-height: 154px;
+    aspect-ratio: auto;
+    padding: 13px;
+  }
+
+  .pod:nth-child(4) {
+    grid-column: auto;
+  }
+
+  .pod:nth-child(5) {
+    grid-column: 1 / 3;
+    width: calc(50% - 5px);
+    justify-self: center;
+  }
+
+  .podCore {
+    width: 54px;
+    height: 54px;
+  }
+
+  .podFooter span:first-child {
+    display: none;
+  }
+
+  .matrixStatus {
+    margin-bottom: 30px;
+  }
+
+  .matrixStatus span:last-child {
+    display: none;
+  }
+
+  .dialogSurface {
+    padding: 28px 20px 20px;
+  }
+
+  .dialogSurface h2 {
+    padding-right: 30px;
+    font-size: 24px;
+  }
+
+  .dialogActions {
+    grid-template-columns: 1fr;
+  }
+
+  .decryptScene {
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .decryptPod {
+    position: absolute;
+    right: 20px;
+    bottom: 74px;
+    width: 118px;
+    height: 118px;
+    opacity: 0.72;
+  }
+
+  .decryptPod > strong {
+    font-size: 15px;
+  }
+
+  .rewardBand {
+    bottom: 32px;
+    max-height: calc(100svh - 104px);
+    padding: 16px 18px max(16px, env(safe-area-inset-bottom));
+    overflow-y: auto;
+  }
+
+  .rewardTitle {
+    font-size: 28px;
+    line-height: 1.12;
+  }
+
+  .rewardDescription {
+    font-size: 13px;
+    line-height: 1.62;
+  }
+
+  .rewardMeta {
+    display: grid;
+    gap: 7px;
+    margin-top: 12px;
+  }
+}
+
+@media (max-width: 370px) {
+  .gateTitle {
+    font-size: 25px;
+  }
+
+  .matrixHeader h1 {
+    font-size: 28px;
+  }
+
+  .pod {
+    min-height: 142px;
+  }
+
+  .rewardTitle {
+    font-size: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gatePreviewImage,
+  .gatePreviewThumbnail {
+    transition: none;
+  }
+
+  .podSignal,
+  .podCoreRing,
+  .decryptRings i {
+    animation: none;
+  }
+}

@@ -14,7 +14,7 @@ datasource db {
 
 model UserState {
   id          String    @id @default(uuid())
-  username    String    @default("Jenny")
+  username    String    @unique @default("Jenny")
   isClaimed   Boolean   @default(false) // 是否已经抽取过
   claimedGift String? // 存储抽中的礼物代码
   claimedAt   DateTime? // 抽取时间

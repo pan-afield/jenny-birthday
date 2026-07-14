@@ -4,6 +4,17 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "db:start:local": "scripts/with-node.sh prisma dev --name default --port 51213 --db-port 51214 --shadow-db-port 51215",
+    "db:push:local": "set -a; . ./.env.development; set +a; prisma db push",
+    "db:migrate:dev": "set -a; . ./.env.development; set +a; prisma migrate dev",
+    "db:migrate:deploy": "prisma migrate deploy",
+    "db:reset-claim": "set -a; . ./.env.development; set +a; scripts/with-node.sh node scripts/reset-claim.mjs",
+    "db:studio": "set -a; . ./.env.development; set +a; prisma studio",
+    "db:studio:remote": "prisma studio",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "assets:rewards": "node scripts/optimize-rewards.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"
@@ -11,6 +22,9 @@
   "dependencies": {
     "@prisma/adapter-pg": "^7.8.0",
     "@prisma/client": "^7.8.0",
+    "framer-motion": "^12.42.2",
+    "gsap": "^3.15.0",
+    "lucide-react": "^1.24.0",
     "next": "16.2.10",
     "pg": "^8.22.0",
     "react": "19.2.4",
@@ -25,7 +39,9 @@
     "eslint": "^9",
     "eslint-config-next": "16.2.10",
     "prisma": "^7.8.0",
+    "sharp": "^0.35.3",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^4.1.10"
   }
 }
