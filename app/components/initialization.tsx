@@ -7,10 +7,10 @@ import { playFeedback } from "@/modules/experience/feedback";
 import styles from "../birthday-experience.module.css";
 
 const terminalLines = [
-  "AUTH_SIGNATURE ........ VERIFIED",
-  "MEMORY_STREAM ......... MOUNTED",
-  "ORACLE_ENTROPY ........ SECURE",
-  "POD_MATRIX ............ ONLINE",
+  "身份签名 ........ 验证通过",
+  "私人记忆 ........ 加载完成",
+  "随机引擎 ........ 安全就绪",
+  "盲盒矩阵 ........ 连接完成",
 ];
 
 export function Initialization({
@@ -85,8 +85,8 @@ export function Initialization({
   return (
     <section ref={rootRef} className={`${styles.scene} ${styles.initScene}`}>
       <div className={styles.initCode}>
-        <p className={styles.eyebrow}>SYSTEM BOOT / PROJECT_JENNY</p>
-        <h2>Initializing private memory field</h2>
+        <p className={styles.eyebrow}>系统启动 / PROJECT_JENNY</p>
+        <h2>正在初始化私人礼物空间</h2>
         <div className={styles.terminal}>
           {terminalLines.map((line) => (
             <p key={line} className={styles.terminalLine}>
@@ -104,7 +104,7 @@ export function Initialization({
 
       <div className={styles.initProgress}>
         <div className={styles.progressMeta}>
-          <span>FIELD SYNCHRONIZATION</span>
+          <span>礼物空间同步进度</span>
           <span className={styles.initPercentage}>100%</span>
         </div>
         <div className={styles.progressTrack}>

@@ -18,8 +18,8 @@ const mono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Project Jenny v29.0",
-  description: "A private birthday memory protocol for Jenny.",
+  title: "PROJECT_JENNY v29.0",
+  description: "为珍妮准备的私人生日礼物空间。",
 };
 
 export default function RootLayout({

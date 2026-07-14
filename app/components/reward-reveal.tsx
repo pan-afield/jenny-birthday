@@ -138,7 +138,7 @@ export function RewardReveal({
       <div className={styles.rewardBand}>
         <div className={styles.rewardRule} />
         <p className={styles.rewardEyebrow}>
-          [SUCCESS] POD FULLY DECRYPTED / ASSET DEPLOYED FOR JENNY
+          [SUCCESS] 礼物已解密，专属结果已送达
         </p>
         <h1 className={styles.rewardTitle}>{reward.title}</h1>
         <p className={styles.rewardDescription}>{reward.description}</p>
@@ -147,12 +147,12 @@ export function RewardReveal({
             <MapPin size={15} aria-hidden="true" />
             {claim.podNumber
               ? `POD_${String(claim.podNumber).padStart(2, "0")}`
-              : "POD_ARCHIVE"}
+              : "历史领取记录"}
           </span>
           <span className={styles.rewardMetaItem}>{formatClaimTime(claim.claimedAt)}</span>
           <span className={styles.rewardMetaItem}>
             <Check size={15} aria-hidden="true" />
-            SYSTEM STATUS: COMPLETED / RE-SELECTION DISABLED
+            礼物已领取，不可重新选择
           </span>
         </div>
       </div>

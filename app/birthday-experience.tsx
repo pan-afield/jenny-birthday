@@ -79,14 +79,14 @@ export function BirthdayExperience({
         </div>
         <div className={styles.systemTools}>
           <span className={styles.connection}>
-            <i aria-hidden="true" /> SECURE LINK
+            <i aria-hidden="true" /> 安全连接
           </span>
           <button
             type="button"
             className={styles.iconButton}
             onClick={toggleMuted}
-            aria-label={muted ? "Enable system sound" : "Mute system sound"}
-            title={muted ? "Enable system sound" : "Mute system sound"}
+            aria-label={muted ? "开启系统声音" : "关闭系统声音"}
+            title={muted ? "开启系统声音" : "关闭系统声音"}
           >
             {muted ? <VolumeX size={17} /> : <Volume2 size={17} />}
           </button>
@@ -153,8 +153,8 @@ export function BirthdayExperience({
       </div>
 
       <footer className={styles.systemFooter}>
-        <span>JNY / PRIVATE MEMORY PROTOCOL</span>
-        <span className={styles.dim}>SESSION ENCRYPTED · 2026</span>
+        <span>珍妮 / 私人记忆协议</span>
+        <span className={styles.dim}>会话已加密 · 2026</span>
       </footer>
     </main>
   );

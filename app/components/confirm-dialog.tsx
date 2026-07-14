@@ -67,15 +67,15 @@ export function ConfirmDialog({
           type="button"
           className={`${styles.iconButton} ${styles.dialogClose}`}
           onClick={onCancel}
-          aria-label="Close confirmation"
-          title="Close confirmation"
+          aria-label="关闭确认窗口"
+          title="关闭确认窗口"
         >
           <X size={18} />
         </button>
         <ShieldCheck className={styles.dialogIcon} size={28} aria-hidden="true" />
-        <p className={styles.eyebrow}>IRREVERSIBLE ORACLE REQUEST</p>
+        <p className={styles.eyebrow}>最终确认 / 结果不可撤回</p>
         <h2 id="confirm-title">
-          Decrypt POD_{String(podNumber).padStart(2, "0")}?
+          确认开启 POD_{String(podNumber).padStart(2, "0")}？
         </h2>
         <p id="confirm-description" className={styles.dialogCopy}>
           此操作将使用唯一一次解密权限，结果写入系统后永久锁定。
@@ -87,14 +87,14 @@ export function ConfirmDialog({
             className={styles.secondaryButton}
             onClick={onCancel}
           >
-            CANCEL
+            返回重选
           </button>
           <button
             type="button"
             className={styles.confirmButton}
             onClick={onConfirm}
           >
-            CONFIRM DECRYPTION
+            确认开启
           </button>
         </div>
       </motion.div>

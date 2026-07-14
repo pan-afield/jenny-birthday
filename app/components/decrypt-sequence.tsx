@@ -13,10 +13,10 @@ import { decryptPod } from "@/modules/rewards/actions";
 import styles from "../birthday-experience.module.css";
 
 const lines = [
-  "ESTABLISHING ORACLE LINK",
-  "COLLAPSING PROBABILITY FIELD",
-  "WRITING PERMANENT MEMORY",
-  "RESOLVING DECRYPTED ASSET",
+  "正在连接随机礼物系统",
+  "正在收束礼物概率",
+  "正在写入唯一领取结果",
+  "正在生成最终礼物",
 ];
 
 type DrawResponse = Awaited<ReturnType<typeof decryptPod>>;
@@ -116,8 +116,8 @@ export function DecryptSequence({
   return (
     <section ref={rootRef} className={`${styles.scene} ${styles.decryptScene}`}>
       <div className={styles.decryptCopy}>
-        <p className={styles.eyebrow}>THE ORACLE / ACTIVE REQUEST</p>
-        <h1 className={styles.decryptTitle}>Decrypting permanent memory</h1>
+        <p className={styles.eyebrow}>礼物系统 / 正在处理请求</p>
+        <h1 className={styles.decryptTitle}>正在解密你的生日礼物</h1>
         <div className={styles.decryptTerminal}>
           {lines.map((line, index) => (
             <p key={line} className={styles.decryptLine}>
@@ -132,7 +132,7 @@ export function DecryptSequence({
       </div>
 
       <div className={styles.decryptPod} aria-hidden="true">
-        <span>SELECTED NODE</span>
+        <span>已选择盲盒</span>
         <strong>POD_{String(podNumber).padStart(2, "0")}</strong>
         <div className={styles.decryptRings}>
           <i />

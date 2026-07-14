@@ -5,6 +5,7 @@ import { gsap } from "gsap";
 import { motion, useReducedMotion } from "framer-motion";
 import { Box, LockKeyhole } from "lucide-react";
 
+import { getExperienceErrorMessage } from "@/modules/experience/messages";
 import styles from "../birthday-experience.module.css";
 
 const pods = [1, 2, 3, 4, 5] as const;
@@ -60,17 +61,17 @@ export function PodMatrix({
     <section ref={rootRef} className={`${styles.scene} ${styles.matrixScene}`}>
       <header className={styles.matrixHeader}>
         <div>
-          <p className={styles.eyebrow}>ORACLE ARRAY / SINGLE CLAIM</p>
-          <h1>The Pods Matrix</h1>
+          <p className={styles.eyebrow}>礼物盲盒 / 单次领取</p>
+          <h1>选择你的生日盲盒</h1>
         </div>
         <div className={styles.matrixCounter}>
-          <span>AVAILABLE NODES</span>
+          <span>可选盲盒</span>
           <strong>05</strong>
         </div>
       </header>
       <div className={styles.matrixRule} />
 
-      <div className={styles.podGrid} aria-label="Reward pods">
+      <div className={styles.podGrid} aria-label="生日礼物盲盒">
         {pods.map((podNumber) => {
           const podLabel = `POD_${String(podNumber).padStart(2, "0")}`;
           return (
@@ -88,7 +89,7 @@ export function PodMatrix({
                 disabled || shouldReduceMotion ? undefined : { scale: 0.985 }
               }
               transition={{ type: "spring", stiffness: 300, damping: 24 }}
-              aria-label={`Select ${podLabel}`}
+              aria-label={`选择 ${podLabel}`}
             >
               <span className={styles.podSignal} aria-hidden="true" />
               <span className={styles.podTopline}>
@@ -100,7 +101,7 @@ export function PodMatrix({
                 <Box size={30} strokeWidth={1.2} />
               </span>
               <span className={styles.podFooter}>
-                <span>ENCRYPTED ASSET</span>
+                <span>礼物已加密</span>
                 <span>0{podNumber}.29</span>
               </span>
             </motion.button>
@@ -110,11 +111,13 @@ export function PodMatrix({
 
       <div className={styles.matrixStatus} aria-live="polite">
         {error ? (
-          <span className={styles.errorText}>[ERROR] {error}</span>
+          <span className={styles.errorText}>
+            [ERROR] {getExperienceErrorMessage(error)}
+          </span>
         ) : (
-          <span>[READY] SELECT ONE DATA POD</span>
+          <span>[READY] 请选择一个生日盲盒</span>
         )}
-        <span>SELECTION PERMANENT</span>
+        <span>确认后不可更改</span>
       </div>
     </section>
   );

@@ -111,7 +111,7 @@ export function RewardPreview({
           ))}
         </div>
         <p className={styles.gatePreviewCounter}>
-          REWARD CATEGORY {String(currentIndex + 1).padStart(2, "0")} /{" "}
+          奖品类别 {String(currentIndex + 1).padStart(2, "0")} /{" "}
           {String(rewards.length).padStart(2, "0")}
         </p>
         <p className={styles.gatePreviewCategory}>

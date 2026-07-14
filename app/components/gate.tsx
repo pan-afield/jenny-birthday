@@ -7,6 +7,7 @@ import { Eye, EyeOff, KeyRound } from "lucide-react";
 import { activateProject } from "@/modules/auth/actions";
 import type { ClaimSnapshot } from "@/modules/experience/experience-state";
 import { playFeedback } from "@/modules/experience/feedback";
+import { getExperienceErrorMessage } from "@/modules/experience/messages";
 import { getJennyStatus } from "@/modules/rewards/actions";
 import { GIFT_CODES, getReward } from "@/modules/rewards/rewards";
 import { RewardPreview } from "./reward-preview";
@@ -97,7 +98,7 @@ export function Gate({
         externallyPaused={previewPaused}
       >
         <div className={styles.gatePanel}>
-          <p className={styles.eyebrow}>PRIVATE ACCESS NODE / ONE CLAIM ONLY</p>
+          <p className={styles.eyebrow}>私人访问入口 / 仅可领取一次</p>
           <h1 className={styles.gateTitle}>五种生日可能，等待一次解密</h1>
           <p className={styles.gateIntro}>
             输入访问密钥进入礼物系统。你可以预览所有奖品类别，最终结果只会揭晓一次。
@@ -123,7 +124,7 @@ export function Gate({
                 type={showToken ? "text" : "password"}
                 value={token}
                 onChange={(event) => setToken(event.target.value)}
-                placeholder="Enter Access Token to Initialize..."
+                placeholder="输入访问密钥……"
                 autoComplete="current-password"
                 disabled={pending}
               />
@@ -131,8 +132,8 @@ export function Gate({
                 type="button"
                 className={styles.iconButton}
                 onClick={() => setShowToken((visible) => !visible)}
-                aria-label={showToken ? "Hide access token" : "Show access token"}
-                title={showToken ? "Hide access token" : "Show access token"}
+                aria-label={showToken ? "隐藏访问密钥" : "显示访问密钥"}
+                title={showToken ? "隐藏访问密钥" : "显示访问密钥"}
               >
                 {showToken ? <EyeOff size={18} /> : <Eye size={18} />}
               </button>
@@ -142,14 +143,16 @@ export function Gate({
               className={styles.activateButton}
               disabled={pending || !token.trim()}
             >
-              <span>{pending ? "AUTHENTICATING" : "INITIALIZE PROJECT"}</span>
+              <span>{pending ? "正在验证密钥" : "验证密钥并进入"}</span>
               <span aria-hidden="true">↗</span>
             </button>
             <div className={styles.gateStatus} aria-live="polite">
               {error ? (
-                <span className={styles.errorText}>[ERROR] {error}</span>
+                <span className={styles.errorText}>
+                  [ERROR] {getExperienceErrorMessage(error)}
+                </span>
               ) : (
-                <span>[IDLE] WAITING FOR AUTHORIZATION</span>
+                <span>[READY] 等待输入访问密钥</span>
               )}
             </div>
           </form>

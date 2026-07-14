@@ -20,7 +20,7 @@ export type Reward = {
 const REWARDS: Record<GiftCode, Reward> = {
   XINJIANG_FLIGHT: {
     code: "XINJIANG_FLIGHT",
-    title: "LOCATION_DECRYPTED: NORTHWEST_FLIGHT",
+    title: "已解密：西北旅行",
     description:
       "航线已锁定：向西北飞行 3000 公里。在这个夏天，陪你去看赛里木湖的蓝。",
     image: "/rewards/xinjiang-flight.webp",
@@ -29,7 +29,7 @@ const REWARDS: Record<GiftCode, Reward> = {
   },
   WILD_CAMPING: {
     code: "WILD_CAMPING",
-    title: "EVENT_DECRYPTED: WILDERNESS_ESCAPE",
+    title: "已解密：旷野出逃",
     description:
       "逃离数字矩阵。周末目的地已载入，去山野间搭建属于我们的临时坐标。",
     image: "/rewards/wild-camping.webp",
@@ -38,7 +38,7 @@ const REWARDS: Record<GiftCode, Reward> = {
   },
   JELLYCAT: {
     code: "JELLYCAT",
-    title: "ASSET_DECRYPTED: SOFT_COMPANION",
+    title: "已解密：柔软陪伴",
     description:
       "捕获一只来自多巴胺星系的实体治愈生物。代码会报错，但小肥马 / 咖啡包永远治愈。",
     image: "/rewards/soft-companion.webp",
@@ -47,7 +47,7 @@ const REWARDS: Record<GiftCode, Reward> = {
   },
   BOTANICAL_TREE: {
     code: "BOTANICAL_TREE",
-    title: "ENVIRONMENT_DECRYPTED: GREEN_OASIS",
+    title: "已解密：绿色栖居",
     description:
       "空间美学补丁已加载。将一抹永不褪色的自然绿意，写入你的起居室秩序。",
     image: "/rewards/botanical-tree.webp",
@@ -56,7 +56,7 @@ const REWARDS: Record<GiftCode, Reward> = {
   },
   LUXURY_SPA: {
     code: "LUXURY_SPA",
-    title: "SYSTEM_DECRYPTED: TOTAL_REBOOT",
+    title: "已解密：身心重启",
     description:
       "触发全身重启机制。高压代码中断，去享受一场隔绝喧嚣的顶级悦己仪式。",
     image: "/rewards/luxury-spa.webp",
